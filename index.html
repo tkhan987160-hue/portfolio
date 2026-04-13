@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+    <h2>Tosif Khan</h2>
+    <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+    </nav>
+
+    <div class="cursor"></div>
+
+    <div id="loader">Loading...</div>
+
+    <header>
+        <img src="profile.jpg" class="profile">
+        <h1>TOSIF KHAN</h1>
+        <p class="typing"></p>
+    </header>
+
+    <button class="btn">Download Resume</button>
+    <button class="btn">Contact Me</button>
+
+    <section id = "about" class="fade">
+        <h2>About Me</h2>
+        <p>I am a BCA student interested in IT support, networking and web development.</p>
+    </section>
+
+    <section id = "skills" class="fade">
+        <h2>Skills</h2>
+        <ul>
+            <li>HTML, CSS</li>
+            <li>Excel, Power BI</li>
+            <li>Networking Basics</li>
+            <li>IT Service Desk</li>
+        </ul>
+    </section>
+
+    <section id="projects" class="fade">
+    <h2>Projects</h2>
+    <div class="projects">
+        <div class="card">
+            <h3>Portfolio Website</h3>
+            <p>Personal portfolio using HTML & CSS</p>
+
+            <a href="https://github.com/yourusername" target="_blank">
+                <button class="btn">View Code</button>
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>Login Page</h3>
+            <p>Simple login UI design</p>
+        </div>
+
+        <div class="card">
+            <h3>Campus Link</h3>
+            <p>Attendance system project</p>
+        </div>
+    </div>
+    </section>
+
+    <section id = "certifications" class="fade">
+        <h2>Certifications</h2>
+        <ul>
+            <li>IBM Certification</li>
+            <li>Service Desk Analyst - Capgemini</li>
+            <li>Tally Course</li>
+            <li>Excel & Power BI</li>
+        </ul>
+    </section>
+
+    <section id = "contact" class="fade">
+        <h2>Contact</h2>
+        <p>Email: mohdtosif2004@email.com</p>
+        <p>LinkedIn: https://linkedin.com/in/yourname</p>
+    </section>
+
+    <script>
+        const text = "BCA Student | IT Enthusiast";
+        let i = 0;
+
+        function type() {
+            if (i < text.length) {
+                document.querySelector(".typing").innerHTML += text.charAt(i);
+                i++;
+                setTimeout(type, 100);
+            }
+        }
+        type();
+    </script>
+
+    <script>
+        const fades = document.querySelectorAll(".fade");
+
+        window.addEventListener("scroll", () => {
+            fades.forEach(el => {
+                const top = el.getBoundingClientRect().top;
+                if (top < window.innerHeight - 50) {
+                el.classList.add("show");
+                }
+            });
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+
+        <div id="particles-js"></div>
+
+        <script>
+        particlesJS("particles-js", {
+            particles: {
+        number: { value: 80 },
+        size: { value: 3 },
+        move: { speed: 2 },
+        line_linked: { enable: true }
+        }
+    });
+    </script>
+
+    <script>
+        const cursor = document.querySelector(".cursor");
+
+        document.addEventListener("mousemove", e => {
+            cursor.style.top = e.clientY + "px";
+            cursor.style.left = e.clientX + "px";
+        });
+    </script>
+
+    <script>
+        window.addEventListener("load", () => {
+        document.getElementById("loader").style.display = "none";
+        });
+    </script>
+
+</body>
+</html>
